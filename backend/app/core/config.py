@@ -1,0 +1,16 @@
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env")
+
+    user_agent: str = "live-discovery/0.1 (+https://github.com/RIZWAN1428/live-discovery)"
+    http_timeout_seconds: float = 10.0
+
+    overpass_url: str = "https://overpass.private.coffee/api/interpreter"
+    photon_url: str = "https://photon.komoot.io"
+
+    groq_api_key: str = ""
+
+
+settings = Settings()
