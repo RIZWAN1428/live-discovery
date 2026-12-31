@@ -1,7 +1,8 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 class Place(BaseModel):
+    model_config = ConfigDict(coerce_numbers_to_str=True)
     id: str
     name: str
     category: str
