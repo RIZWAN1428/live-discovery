@@ -111,10 +111,16 @@ function placeCard(place) {
   if (place.opening_hours) card.append(element("p", `Hours: ${place.opening_hours}`));
   const mapButton = element("button", "Show on map");
   mapButton.addEventListener("click", () => focusPlace(place.id));
-  card.append(mapButton);
-  if (place.phone) card.append(link(`Call ${place.phone}`, `tel:${place.phone}`), " · ");
-  card.append(link("Directions",
-    `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lon}`));
+
+  const directions = link("Directions",
+    `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lon}`);
+  directions.className = "directions";
+
+  const actions = element("div", "", "actions");
+  actions.append(mapButton);
+  if (place.phone) actions.append(link(`Call ${place.phone}`, `tel:${place.phone}`));
+  actions.append(directions);
+  card.append(actions);
   return card;
 }
 
