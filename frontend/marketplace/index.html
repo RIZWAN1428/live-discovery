@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nearby places</title>
+  <link rel="stylesheet" href="/shared/style.css">
+</head>
+<body>
+  <main>
+    <h1>Find places near you</h1>
+
+    <form id="area-form">
+      <input id="area-text" aria-label="Area or city" placeholder="Enter area or city">
+      <button>Set area</button>
+      <button type="button" id="use-gps">Use my location</button>
+    </form>
+    <ul id="area-options" class="options"></ul>
+    <p id="location-label" class="muted"></p>
+
+    <form id="search-form">
+      <input id="search-text" aria-label="What do you need?" placeholder="pharmacies near me, my tooth is hurting...">
+      <select id="radius" aria-label="Distance">
+        <option value="2000">2 km</option>
+        <option value="5000">5 km</option>
+        <option value="10000" selected>10 km</option>
+        <option value="15000">15 km</option>
+      </select>
+      <button class="primary">Search</button>
+    </form>
+
+    <p id="status" role="status"></p>
+    <button id="retry" hidden>Try again</button>
+    <ul id="results"></ul>
+
+    <footer class="muted">
+      Powered by <a href="https://www.geoapify.com/">Geoapify</a>.
+      Data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.
+    </footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -7,6 +7,9 @@ from app.api import locations
 from app.core.errors import SourceUnavailable, InvalidSearch
 
 from app.api import locations, search
+from pathlib import Path
+
+from fastapi.staticfiles import StaticFiles
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -30,3 +33,7 @@ async def handle_invalid_search(request: Request, error: InvalidSearch):
 @app.get("/api/health")
 async def health():
     return {"status": "ok"}
+
+
+FRONTEND_DIR = Path(__file__).resolve().parents[2] / "frontend"
+app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True))
