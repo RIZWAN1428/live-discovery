@@ -16,5 +16,16 @@ ul { list-style: none; margin: 0; padding: 0; }
 .muted { color: #5a6b65; }
 a { color: #0f6b4f; }
 footer { margin-top: 24px; font-size: 0.85rem; }
-#map { height: 340px; margin: 12px 0; border: 1px solid #dde5e2; border-radius: 10px; }
-.card button { padding: 4px 10px; margin-right: 8px; }
+main.wide { max-width: 1200px; }
+#content { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+#results { max-height: 70vh; overflow-y: auto; }
+#map { height: 70vh; border: 1px solid #dde5e2; border-radius: 10px; }
+#map-toggle { display: none; }
+
+@media (max-width: 800px) {
+  #content { grid-template-columns: 1fr; }
+  #results { max-height: none; }
+  #map { display: none; order: -1; height: 60vh; }
+  #content.map-open #map { display: block; }
+  #map-toggle { display: block; margin-bottom: 12px; }
+}

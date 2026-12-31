@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="/shared/style.css">
 </head>
 <body>
-  <main>
+  <main class="wide">
     <h1>Find places near you</h1>
 
     <form id="area-form">
@@ -33,8 +33,11 @@
 
     <p id="status" role="status"></p>
     <button id="retry" hidden>Try again</button>
-    <div id="map" aria-label="Map of results"></div>
-    <ul id="results"></ul>
+    <button type="button" id="map-toggle">Show map</button>
+    <div id="content">
+      <ul id="results"></ul>
+      <div id="map" aria-label="Map of results"></div>
+    </div>
 
     <footer class="muted">
       Powered by <a href="https://www.geoapify.com/">Geoapify</a>.
