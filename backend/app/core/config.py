@@ -11,7 +11,9 @@ class Settings(BaseSettings):
     photon_url: str = "https://photon.komoot.io"
 
     geoapify_url: str = "https://api.geoapify.com/v2/places"
-    
+
+    groq_url: str = "https://api.groq.com/openai/v1/chat/completions"
+    groq_model: str = "openai/gpt-oss-20b"
     geoapify_api_key: str = ""
     groq_api_key: str = ""
 
