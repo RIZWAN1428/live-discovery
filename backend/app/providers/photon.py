@@ -4,12 +4,13 @@ from app.schemas.location import Location
 
 LABEL_FIELDS = ("name", "district", "city", "state", "country")
 
-async def find_locations(text: str, limit: int = 5) -> list[Location]:
-    data = await request_json(
-        "GET",
-        f"{settings.photon_url}/api",
-        params={"q": text, "limit": limit, "lang": "en"},
-    )
+async def find_locations(
+    text: str, limit: int = 5, lat: float | None = None, lon: float | None = None
+) -> list[Location]:
+    params = {"q": text, "limit": limit, "lang": "en"}
+    if lat is not None and lon is not None:
+        params |= {"lat": lat, "lon": lon}
+    data = await request_json("GET", f"{settings.photon_url}/api", params=params)
     return [_to_location(feature) for feature in data.get("features", [])]
 
 def _to_location(feature: dict) -> Location:
