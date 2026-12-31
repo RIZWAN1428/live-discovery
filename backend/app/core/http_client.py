@@ -16,5 +16,7 @@ async def request_json(method: str, url: str, **kwargs):
         # raise_for_status(): httpx doesn't treat 406 or 503 as an error by itself. This line does.
         response.raise_for_status() 
         return response.json()
+    except httpx.HTTPStatusError as error:
+        raise SourceUnavailable(f"{url} returned {error.response.status_code}") from None
     except (httpx.HTTPError, ValueError) as error:
-        raise SourceUnavailable(f"{url} failed: {error!r}") from error
+        raise SourceUnavailable(f"{url} failed: {type(error).__name__}") from None

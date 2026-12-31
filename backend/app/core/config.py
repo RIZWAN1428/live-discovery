@@ -10,6 +10,9 @@ class Settings(BaseSettings):
     overpass_url: str = "https://overpass.private.coffee/api/interpreter"
     photon_url: str = "https://photon.komoot.io"
 
+    geoapify_url: str = "https://api.geoapify.com/v2/places"
+    
+    geoapify_api_key: str = ""
     groq_api_key: str = ""
 
 
