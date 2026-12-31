@@ -1,4 +1,5 @@
 import { getJson } from "/shared/api.js";
+import { clearMap, focusPlace, showOnMap } from "./map.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -73,6 +74,7 @@ async function runSearch() {
   const { signal } = searchController;
 
   $("results").replaceChildren();
+  clearMap();
   showStatus("Searching...");
 
   const params = { q: text, radius_m: $("radius").value };
@@ -88,6 +90,7 @@ async function runSearch() {
       ? `${data.places.length} results for ${data.category} within ${km} km of ${where}`
       : `No ${data.category} found within ${km} km of ${where}. Try a bigger distance.`);
     $("results").replaceChildren(...data.places.map(placeCard));
+    showOnMap(data, data.places);
   } catch (error) {
     if (error.name !== "AbortError") showStatus(error.message, true);
   }
@@ -106,6 +109,9 @@ function placeCard(place) {
   );
   if (place.address) card.append(element("p", place.address));
   if (place.opening_hours) card.append(element("p", `Hours: ${place.opening_hours}`));
+  const mapButton = element("button", "Show on map");
+  mapButton.addEventListener("click", () => focusPlace(place.id));
+  card.append(mapButton);
   if (place.phone) card.append(link(`Call ${place.phone}`, `tel:${place.phone}`), " · ");
   card.append(link("Directions",
     `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lon}`));
