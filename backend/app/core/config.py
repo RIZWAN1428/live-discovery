@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     youtube_url: str = "https://www.googleapis.com/youtube/v3/search"
 
     mastodon_url: str = "https://mastodon.social"
-    
+
+    bluesky_url: str = "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts"
 
 settings = Settings()
