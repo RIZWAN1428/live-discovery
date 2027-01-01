@@ -17,5 +17,7 @@ class Settings(BaseSettings):
     geoapify_api_key: str = ""
     groq_api_key: str = ""
 
+    youtube_api_key: str = ""
+    youtube_url: str = "https://www.googleapis.com/youtube/v3/search"
 
 settings = Settings()
