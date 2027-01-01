@@ -20,4 +20,7 @@ class Settings(BaseSettings):
     youtube_api_key: str = ""
     youtube_url: str = "https://www.googleapis.com/youtube/v3/search"
 
+    mastodon_url: str = "https://mastodon.social"
+    
+
 settings = Settings()
