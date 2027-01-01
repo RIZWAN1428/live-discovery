@@ -1,7 +1,7 @@
 import { getJson } from "/shared/api.js";
 import { clearMap, focusPlace, showOnMap } from "./map.js";
 
-const $ = (id) => document.getElementById(id);
+import { $, element, link } from "/shared/dom.js";
 
 let userLocation = null;    // { label, lat, lon }
 let locationRequest = 0;    // number of the latest location request
@@ -128,20 +128,6 @@ function formatDistance(metres) {
   return metres < 1000 ? `${metres} m` : `${(metres / 1000).toFixed(1)} km`;
 }
 
-function element(tag, text = "", className = "") {
-  const node = document.createElement(tag);
-  node.textContent = text;
-  node.className = className;
-  return node;
-}
-
-function link(text, href) {
-  const node = element("a", text);
-  node.href = href;
-  node.target = "_blank";
-  node.rel = "noopener";
-  return node;
-}
 
 // ---------- EVENTS ----------
 

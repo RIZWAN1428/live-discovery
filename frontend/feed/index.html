@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic feed</title>
+  <link rel="stylesheet" href="/shared/style.css">
+  <link rel="stylesheet" href="feed.css">
+</head>
+<body>
+  <main>
+    <h1>Your topic feed</h1>
+
+    <form id="topic-form">
+      <input id="topics" aria-label="Topics" value="latest AI updates" placeholder="AI, robotics">
+      <select id="sort" aria-label="Order">
+        <option value="mixed">Mixed</option>
+        <option value="newest">Newest first</option>
+      </select>
+      <button class="primary">Show feed</button>
+    </form>
+    <p class="muted">Up to 3 topics, separated by commas.</p>
+
+    <p id="status" role="status"></p>
+    <button id="retry" hidden>Try again</button>
+    <ul id="posts"></ul>
+
+    <footer class="muted">Posts belong to their creators on YouTube, Mastodon and Bluesky.</footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
