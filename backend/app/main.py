@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 from app.api import locations
 from app.core.errors import SourceUnavailable, InvalidSearch
 
-from app.api import locations, search
+from app.api import feed, locations, search
 from pathlib import Path
 
 from fastapi.staticfiles import StaticFiles
@@ -16,6 +16,7 @@ logger = logging.getLogger("uvicorn.error")
 app = FastAPI(title="Live Discovery API")
 app.include_router(locations.router)
 app.include_router(search.router)
+app.include_router(feed.router)
 
 @app.exception_handler(SourceUnavailable)
 async def handle_source_unavailable(request: Request, error: SourceUnavailable):

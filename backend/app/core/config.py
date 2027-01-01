@@ -23,5 +23,6 @@ class Settings(BaseSettings):
     mastodon_url: str = "https://mastodon.social"
 
     bluesky_url: str = "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts"
+    languages: tuple[str, ...] = ("en", "hi")
 
 settings = Settings()

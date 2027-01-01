@@ -3,7 +3,7 @@ from datetime import UTC, datetime, timedelta
 
 from app.core.config import settings
 from app.core.http_client import request_json
-from app.core.text import to_hashtag
+from app.core.text import to_hashtag, is_supported_language
 from app.schemas.post import Post
 
 RECENT_DAYS = 7
@@ -27,8 +27,9 @@ async def _search(tag: str) -> list[dict]:
 
 def _is_allowed(item: dict) -> bool:
     """Skip labelled posts (adult content) and authors who hide from logged-out users."""
-    return not item.get("labels") and not item["author"].get("labels")
-
+    has_labels = item.get("labels") or item["author"].get("labels")
+    return not has_labels and is_supported_language(item["record"].get("langs") or [])
+   
 
 def _to_post(item: dict) -> Post:
     author = item["author"]
