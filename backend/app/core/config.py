@@ -25,4 +25,6 @@ class Settings(BaseSettings):
     bluesky_url: str = "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts"
     languages: tuple[str, ...] = ("en", "hi")
 
+    geoapify_locations_url: str = "https://api.geoapify.com/v1/geocode/autocomplete"
+
 settings = Settings()

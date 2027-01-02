@@ -6,6 +6,7 @@ from app.core.geo import distance_m
 from app.providers import geoapify, overpass
 from app.schemas.place import Place
 from app.services.categories import Category
+from app.core.fallback import first_working
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -29,17 +30,10 @@ async def find_nearby(
 async def _fetch(
     category: Category, lat: float, lon: float, radius_m: int
 ) -> list[Place]:
-    sources = (
-        (geoapify.find_places, category.geoapify),
-        (overpass.find_places, category.osm_tag),
+    return await first_working(
+        lambda: geoapify.find_places(category.name, category.geoapify, lat, lon, radius_m),
+        lambda: overpass.find_places(category.name, category.osm_tag, lat, lon, radius_m),
     )
-    for find_places, source_category in sources:
-        try:
-            return await find_places(category.name, source_category, lat, lon, radius_m)
-        except SourceUnavailable as error:
-            logger.warning("Trying next source. %s", error)
-    raise SourceUnavailable("All place sources failed")
-
 
 def _remove_duplicates(places: list[Place]) -> list[Place]:
     unique: list[Place] = []

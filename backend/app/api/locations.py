@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Query
 
-from app.providers.photon import find_locations
 from app.schemas.location import Location
+from app.services.location_service import find_locations
 
 router = APIRouter(prefix="/api/locations", tags=["locations"])
 
