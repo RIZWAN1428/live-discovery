@@ -1,5 +1,5 @@
 from app.core.errors import InvalidSearch
-from app.providers.photon import find_locations
+from app.services.location_service import find_locations
 from app.schemas.search import SearchResponse
 from app.services.place_service import find_nearby
 from app.services.query_service import understand
